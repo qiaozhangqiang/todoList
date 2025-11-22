@@ -39,12 +39,14 @@ const handleToggle = () => {
         class="todo-checkbox"
       />
       <div class="todo-details">
-        <h3 class="todo-title">{{ todo.title }}</h3>
+        <div class="todo-header">
+          <h3 class="todo-title">{{ todo.title }}</h3>
+          <span class="todo-category" :title="todo.category">{{ todo.category }}</span>
+        </div>
         <p v-if="todo.description" class="todo-description">
           {{ todo.description }}
         </p>
         <div class="todo-meta">
-          <span class="todo-category">{{ todo.category }}</span>
           <span class="todo-date">{{ formattedDate }}</span>
         </div>
       </div>
@@ -57,13 +59,14 @@ const handleToggle = () => {
 .todo-item {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   padding: 15px;
   margin-bottom: 10px;
   border: 1px solid #ddd;
   border-radius: 6px;
   background-color: #f9f9f9;
   transition: all 0.3s ease;
+  gap: 15px;
 }
 
 .todo-item:hover {
@@ -92,15 +95,55 @@ const handleToggle = () => {
   flex: 1;
 }
 
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
 .todo-title {
-  margin: 0 0 5px 0;
+  margin: 0;
   font-size: 18px;
   font-weight: 500;
+  flex-grow: 1;
+  margin-right: 10px;
 }
 
 .todo-item.completed .todo-title {
   text-decoration: line-through;
   color: #888;
+}
+
+.todo-category {
+  background-color: #e6f7ff;
+  color: #1890ff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* 根据不同分类显示不同颜色 */
+.todo-category[title="工作"] {
+  background-color: #e6f7ff;
+  color: #1890ff;
+}
+
+.todo-category[title="学习"] {
+  background-color: #f6ffed;
+  color: #52c41a;
+}
+
+.todo-category[title="生活"] {
+  background-color: #fff7e6;
+  color: #fa8c16;
+}
+
+.todo-category[title="其他"] {
+  background-color: #f5f5f5;
+  color: #666;
 }
 
 .todo-description {
@@ -120,13 +163,6 @@ const handleToggle = () => {
   color: #888;
 }
 
-.todo-category {
-  background-color: #e3f2fd;
-  padding: 2px 8px;
-  border-radius: 3px;
-  color: #1976d2;
-}
-
 .delete-button {
   background-color: #f44336;
   color: white;
@@ -135,9 +171,37 @@ const handleToggle = () => {
   border-radius: 4px;
   cursor: pointer;
   font-size: 14px;
+  flex-shrink: 0;
 }
 
 .delete-button:hover {
   background-color: #d32f2f;
+}
+
+.todo-item.completed .todo-category {
+  opacity: 0.6;
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+  .todo-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  
+  .todo-category {
+    align-self: flex-start;
+  }
+  
+  .todo-item {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  
+  .delete-button {
+    align-self: flex-end;
+  }
 }
 </style>
